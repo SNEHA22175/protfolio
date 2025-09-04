@@ -1,0 +1,423 @@
+html { scroll-behavior: smooth; }
+h2 {
+  margin-left: 40px;
+  margin-top: 50px;
+}
+
+
+body {
+  background-color: #0d1b2a; /* Dark navy background */
+  color: white; /* Makes text visible on dark background */
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.name{
+  background-color: #415a77; /* Dark navy background */
+  color: black;
+  height:70px;
+  
+  /* padding: 20px;  
+}
+/* Base styles for the name div */
+/*.name {
+  display: flex; */
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.name h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Navigation styles */
+.nav-links {
+  display: flex;
+  justify-content:flex-end;;
+  gap: 80px;
+  margin-top: 0px;
+  margin-right: 50px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* Media Query for responsiveness */
+@media (max-width: 768px) {
+  .name {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 18px;
+  }
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px ;
+  gap: 60px; /* Space between the image and text */
+  height: 100vh; /* 100% of the viewport height */
+  width: 100vw; 
+  
+}
+.circular-image {
+  width: 400px; /* Image size */
+  height: 400px;
+  border-radius: 50%; /* Circular image */
+  object-fit: cover; /* Ensure the image fills the circle */
+  margin-right: 30px;
+  margin-top: 50px;
+}
+
+.intro {
+  color: white;
+  max-width: 600px; /* Limit the width of the text */
+}
+
+.intro h2 {
+  margin-top: 0;
+  font-size: 40px;
+  margin-left: 10px;
+}
+
+.intro p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+/*====  Projects block  ====*/
+.projects {
+  margin: 2rem 0;
+  margin-top: 200px;
+  padding: 1.5rem 2rem;
+  border: 2px solid ;
+  border-radius: 8px;
+  background: #01090e;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+/* Title */
+.projects__title {
+  margin: 0 0 1.5rem;
+  font-size: 1.6rem;
+  color: rgb(189, 206, 234);
+  text-transform: uppercase;
+  border-bottom: 1px solid #d0e1ff;
+  padding-bottom: 0.25rem;
+}
+
+/* Grid layout */
+.projects__grid {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Card */
+.projects__card {
+  flex: 1 1 300px;
+  background: #1b263b;
+  border: 1px solid #d3e4ff;
+  border-radius: 8px;
+  padding: 1rem 1rem 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+/* Thumbnail image */
+.projects__thumb {
+  width: 100%;
+  max-height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+}
+
+/* Name (smaller now) */
+.projects__name {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+}
+
+/* Bullets */
+.projects__bullets {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: white;
+}
+
+.projects__bullets li + li { margin-top: 0.4rem; }
+
+/* Explore button */
+.projects__btn {
+  align-self: flex-start;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: black;
+  background: #e0e1dd;
+  border-radius: 4px
+}
+/* about me  */
+/* ===== About Me sliding cards ===== */
+.about-wrapper {
+  display: flex;
+  gap: 4rem; /* Increased the space between child elements */
+  align-items: stretch;
+  margin: 2rem auto;
+  max-width: 1200px; /* Increased the maximum width of the box */
+  margin-top: 20px;
+  
+}
+
+.panel{
+ 
+  padding:2rem;
+  background: #415a77;
+  color: white;
+  border-radius:10px;
+  box-shadow:0 40px 30px rgba(0,0,0,.45);
+  transform:translateX(var(--offset));
+  transition:transform .6s cubic-bezier(.6,.1,.3,1),
+             opacity .6s ease;
+}
+
+.intro-pane { --offset:-120%; }   /* slides from left  */
+.skills-pane{ --offset: 120%; }   /* slides from right */
+
+/* active state, added by JS */
+.about-wrapper.reveal{
+  opacity:1;
+  
+}
+.about-wrapper.reveal .panel{
+  transform:translateX(0);
+  opacity:1;
+  
+}
+/* === 3‑column Skills layout === */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2rem 3rem;
+  margin-top:1.5rem;
+}
+
+.skill-col{
+  padding:1rem 1.2rem;
+  border:1px solid #d0d7ff;     /* thin outline */
+  border-radius:10px;
+  background:#ffffff0d;          /* light translucent box on dark bg */
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+
+.skill-col h3{
+  margin:0 0 .75rem;
+  font-size:1.1rem;
+  color:#e0e6ff;
+}
+
+.skill-pill{
+  display:inline-block;
+  margin:.35rem .45rem .35rem 0;
+  padding:.35rem .75rem;
+  border-radius:6px;
+  background:#33415c;
+  color:#fff;
+  font-size:.85rem;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+/* stack columns on narrow screens */
+@media(max-width:700px){
+  .skills-grid{ grid-template-columns:1fr; }
+}
+/* linked in*/
+.intro .buttons-above-social {
+  display: flex;
+  flex-direction: column; /* Stack button container and social links */
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.intro .buttons-above-social .button-container {
+  display: flex; /* Arrange buttons in a row */
+  gap: 10px; /* Add space between the buttons */
+  align-items: center; /* Vertically align buttons if needed */
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 30px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  text-align: center;
+}
+
+.hire-me {
+  background-color: #33415c;
+  color: white;
+}
+
+.download-cv {
+  background-color: #33415c ;
+  color: white;
+}
+
+.button:hover {
+  opacity: 0.8;
+}
+
+.intro .buttons-above-social .social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px; /* Push social links below buttons */
+}
+
+.circle.social {
+  width: 25px;
+  height: 25px;
+}
+
+.circle.social img {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .intro .buttons-above-social {
+      align-items: stretch; /* Make button container take full width */
+  }
+
+  .intro .buttons-above-social .button-container {
+      flex-direction: column; /* Stack buttons vertically on smaller screens */
+      align-items: stretch; /* Make buttons take full width */
+  }
+
+  .intro .buttons-above-social .social-links {
+      /* Adjust social icon layout on smaller screens if needed */
+  }
+}
+
+/*contact me */
+.center-heading {
+  text-align: center;
+}
+.contact-container{
+  display: flex;
+  gap: 10px;
+  justify-content: space-between; /* Change this line */
+  margin: 20px auto;
+  
+}
+.Contact{ flex:1}
+.contact {
+  width: 450px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  text-align: center;
+  align-items: center; 
+
+  justify-content: center;
+  margin: 140px auto 0; /* Updated margin to center the box horizontally */
+  padding: 30px;;
+  flex: 1;
+}
+
+.contact h3 {
+  margin: 10px 0;
+}
+
+.contact-form {
+  width: 450px;  /* Keep this width */
+  padding: 20px;  /* Keep this padding */
+  border: 1px solid #ccc;  /* Keep this border */
+  border-radius: 5px;  /* Keep this rounded corners */
+  box-sizing: border-box;
+  margin-right: 100px; /* Keep this right margin */
+  margin-top: 140px; /* Keep this top margin */
+  flex: 1;
+  /* --offset: 120%;  Remove this line.  It's not needed for static styling */
+  
+}
+
+.form-group {
+  margin-bottom: 20px; /* Increase this margin-bottom.  The spacing between fields is larger in your image */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 15px; /* Keep this margin-bottom */
+  font-weight: bold;  /* Keep this font-weight */
+  font-size: 16px; /* Keep this font-size */
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+  width: calc(100% - 12px);
+  padding: 12px;  /* Increase the padding of the input fields and textarea.  They look taller in your image. */
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  box-sizing: border-box;
+  font-size: 16px; /* Keep font-size */
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px; /* Increase min-height of textarea. */
+}
+
+.form-actions {
+  text-align: right; /* Change this to right. The button is on the right side in your image. */
+  margin-top: 20px; /* Add top margin to the button to create space between the message box and button */
+}
+
+.form-actions button {
+  background-color: #33415c;  /* Change to the blue color from your image.  It's not the gray you have now. */
+  color: white;
+  padding: 12px 24px;  /* Adjust padding to match your image. */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.form-actions button:hover {
+  background-color: #0056b3; /* Change hover color to a darker shade of the blue. */
+}

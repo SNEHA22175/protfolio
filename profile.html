@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Profile Section: image + introduction -->
+     <!-- put this right before </body> -->
+
+
+     <div class="name">
+      <h2>VALIPIREDDY SNEHALATHA REDDY </h2>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+     </div>
+     <div class="profile-section">
+      <img src="snehapic.jpeg" alt="My Image" class="circular-image">
+      <div class="intro">
+          
+          <p>
+              Hi! I'm a passionate engineering student with a deep interest in programming, AI, and robotics. 
+              I enjoy building things from scratch, exploring new technologies, and solving real-world problems 
+              through innovation and code.
+          </p>
+          <div class="buttons-above-social">
+              <div class="button-container">
+                  <a href="#contact" class="button hire-me">Hire Me</a>
+                  <a href="your_cv_file.pdf" class="button download-cv" target="_blank">Download CV</a>
+              </div>
+              <div class="social-links">
+                  <a class="circle social" href="https://www.linkedin.com/in/your‑handle" target="_blank" aria-label="LinkedIn">
+                    <img src="linked in image.png" alt="" />
+                  </a>
+                  <a class="circle social" href="https://github.com/your‑handle" target="_blank" aria-label="GitHub">
+                    <img src="gitimage.png" alt="" />
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+   
+<!---------about me ----->
+<!--‑‑‑‑‑‑‑‑‑‑  About Me Section  ‑‑‑‑‑‑‑‑‑‑-->
+
+<section class="about-wrapper" id="about">
+  <h2 >ABOUT ME</h2>
+  <div class="panel intro-pane">
+    <h2>Introduction</h2>
+    <p>
+      I’m Snehalatha Reddy, an engineering student passionate about AI,
+      robotics and full‑stack development.
+    </p>
+  </div>
+
+  <!--‑‑‑‑‑ Skills panel (swap this whole block) ‑‑‑‑‑‑‑>
+<div class="panel skills-pane">
+  <h2>Skills</h2>
+
+  <div class="skills-grid">
+    <!-- Column 1 -->
+    <div class="skill-col">
+      <h3>Programming<br>Languages</h3>
+      <span class="skill-pill">C</span>
+      <span class="skill-pill">C++</span>
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">JavaScript</span>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="skill-col">
+      <h3>Frontend<br>Technologies</h3>
+      <span class="skill-pill">HTML</span>
+      <span class="skill-pill">CSS</span>
+      <span class="skill-pill">Tailwind</span>
+      <span class="skill-pill">React</span>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="skill-col">
+      <h3>Backend &amp;<br>Databases</h3>
+      <span class="skill-pill">Node</span>
+      <span class="skill-pill">Express</span>
+      <span class="skill-pill">MySQL</span>
+      <span class="skill-pill">MongoDB</span>
+    </div>
+  </div>
+</div>
+
+</section>
+
+
+
+   <!--‑‑‑‑‑‑‑‑‑‑  Projects Section  ‑‑‑‑‑‑‑‑‑‑-->
+<div class="projects" id="projects">
+  <h2 class="projects__title">Projects</h2>
+
+  <div class="projects__grid">
+
+    <!-- Project 1 -->
+    <article class="projects__card">
+      <img src="stageno.jpeg" alt="Video Steganography project thumbnail"
+           class="projects__thumb" />
+      <h3 class="projects__name">Video Steganography & Crawler</h3>
+
+      <!-- <ul class="projects__bullets">
+        <li>AI‑based security model integrating video steganography and web crawling.</li>
+        <li>Improved detection accuracy by <strong>70 % – 80 %</strong>.</li>
+        <li><em>Tech:</em> Python, OpenCV, BeautifulSoup, ML</li>
+      </ul> -->
+
+      <a class="projects__btn" href="#video-steganography" target="_blank" rel="noopener">Explore</a>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="projects__card">
+      <img src="todoapp.jpeg" alt="To‑do List App thumbnail"
+           class="projects__thumb" />
+      <h3 class="projects__name">To‑do List App</h3>
+
+      <!-- <ul class="projects__bullets">
+        <li>Dynamic task‑management app with local‑storage persistence.</li>
+        <li>Built with HTML, CSS, and JavaScript.</li>
+      </ul> -->
+
+      <a class="projects__btn" href="#todo-app" target="_blank" rel="noopener">Explore</a>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="projects__card">
+      <img src="register.jpeg" alt="User Registration Form thumbnail"
+           class="projects__thumb" />
+      <h3 class="projects__name">User Registration Form</h3>
+
+      <!-- <ul class="projects__bullets">
+        <li>Responsive form with real‑time validation and error handling.</li>
+        <li><em>Tech:</em> HTML, CSS, JavaScript</li>
+      </ul> -->
+
+      <a class="projects__btn" href="#registration-form" target="_blank" rel="noopener">Explore</a>
+    </article>
+
+  </div><!-- /.projects__grid -->
+</div><!-- /.projects -->
+<script>
+  /* --- Slide‑in About Me when section enters viewport --- */
+  document.addEventListener("DOMContentLoaded", () => {
+    const about = document.getElementById("about");
+  
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        about.classList.add("reveal");   // start animation
+        obs.disconnect();                // run only once
+      }
+    }, { threshold: 0.4 });              // 40% visible
+  
+    obs.observe(about);
+  });
+  </script>
+<div class="contact-container">
+  <h2 class="center-heading">Get in touch</h2>
+  <div class="contact" id="contact me">
+    <p>
+      <h3>Find me⬇️</h3>
+      <h3>📧 Email: valipireddysnehalatha1265@gmail.com</h3>
+      <h3>☏Contact:+917702305088</h3>
+    </p>
+  </div>
+  <div class="contact-form">
+    <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+    </div>
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+    </div>
+    <div class="form-actions">
+        <button type="submit">Send</button>
+    </div>
+</div>
+</div>
+
+</body>
+</html>
